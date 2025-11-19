@@ -1,0 +1,151 @@
+🟩 PHASE 1 — Build the Local Prototype (Offline to Local Kafka)
+
+Goal: Get real-time streaming of Yahoo Finance data, compute metrics, and visualize them locally.
+This version runs fully locally with Dockerized Kafka.
+
+🔹 Step 1: Set up your data stream
+
+Goal: Pull live stock data and push to Kafka topic market_prices.
+
+Tasks:
+
+Create data_stream/producer.py to:
+
+Use yfinance to fetch 1-minute data for 6 tickers.
+
+Publish price + timestamp to Kafka topic market_prices.
+
+First, just print messages → once verified, comment out prints and start Kafka producer.
+
+✅ Checklist:
+
+ Fetch live prices (1-min interval).
+
+ Print messages → verify format.
+
+ Comment out prints and connect Kafka producer.
+
+🔹 Step 2: Define hardcoded investment portfolio
+
+Goal: Represent the user’s portfolio with weights and initial investment.
+
+Tasks:
+
+Create a simple JSON config file: /config/portfolio.json
+
+{
+  "investment": 50000,
+  "tickers": ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "JPM"],
+  "weights": [0.2, 0.15, 0.15, 0.2, 0.15, 0.15]
+}
+
+
+Load and print this in /analytics/portfolio_init.py.
+
+✅ Checklist:
+
+ Hardcode portfolio → verify by printing it.
+
+ Comment print statements once verified.
+
+🔹 Step 3: Build daily data aggregator
+
+Goal: Aggregate 1-minute data into daily close prices and store in Kafka topic daily_prices.
+
+Tasks:
+
+Write /analytics/daily_aggregator.py
+
+Consume from market_prices.
+
+Aggregate by ticker → take last price of day → publish to daily_prices.
+
+For now, simulate EOD aggregation manually (batch mode).
+
+Verify by printing JSON output → comment print once correct.
+
+✅ Checklist:
+
+ Consume 1-min data
+
+ Aggregate to daily close
+
+ Publish to new topic
+
+🔹 Step 4: Compute portfolio metrics
+
+Goal: Calculate expected return, volatility, beta, Sharpe ratio using daily prices.
+
+Tasks:
+
+Create /analytics/metrics_engine.py
+
+Consume daily_prices
+
+Compute:
+
+Daily returns
+
+Annualized mean & std
+
+Sharpe ratio (rf = 4%)
+
+CAPM metrics (α, β, expected return)
+
+Publish JSON to portfolio_metrics
+
+Print first output → then comment prints.
+
+✅ Checklist:
+
+ Compute Sharpe, CAPM, volatility.
+
+ Output sample metrics for 6 stocks.
+
+ Publish to Kafka.
+
+🔹 Step 5: Build the optimizer
+
+Goal: Suggest new weights for optimal Sharpe using mean–variance optimization.
+
+Tasks:
+
+Create /optimizer/optimizer.py
+
+Consume portfolio_metrics.
+
+Build covariance matrix & expected returns.
+
+Solve optimization using cvxpy.
+
+Output new weights + expected Sharpe → publish to rebalance_suggestions.
+
+✅ Checklist:
+
+ Verify optimization output.
+
+ Print “suggested weights” → then comment print.
+
+🔹 Step 6: Add SharpeBot logic
+
+Goal: Create conversational AI for portfolio Q&A.
+
+Tasks:
+
+Create /bot/sharpebot.py
+
+Hardcode sample responses for 3–4 Qs initially:
+
+“What’s my current Sharpe ratio?”
+
+“Which stock has the highest Sharpe?”
+
+“Suggest a rebalance.”
+
+Later connect to LLM/Bedrock AgentCore.
+
+✅ Checklist:
+
+ Mock responses (static).
+
+ Integrate later with backend.

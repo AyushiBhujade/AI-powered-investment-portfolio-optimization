@@ -1,0 +1,19 @@
+now lets work on the front end-
+1. page title- Optimal portfolio (left), Hello Rahayu (one random profile pic)
+2. Left pane -  Investment value- take form congif, pie chart of percentage weightage and also label the ticker name
+3. Middle pane- Suggestion (from Bot) (for now write some 3-4 suggestions)
+4. Middle pane bottom- chat window
+5. Right pane- table "Rebalancing suggestions". the should have fields- stocks, stock price, expected return(for now any random, we hv tocalculate later), volatility (we hv tocalculate later)), current weight, suggested weight (we hv tocalculate later). In the table, these values will keep changing in every minute as they are stram values and calculated values
+6. Right pane bottom- Current sharpe ratio [value] we hv tocalculate later))
+Optimal Sharpe ratio [value] we hv tocalculate later))
+
+
+====use  stock price form kalka===
+now the price of the stock in "stock performce and volatility" is to get from the kalfka streaming data 
+we hv set from yahoo finance, this shoudl change every minute as wehv set and if the change is negative, 
+dislay the stock price in red and if stock price in increase, display in green color
+
+
+====================
+
+in config file, comment out the tickers n weights and use these 12 new ticke

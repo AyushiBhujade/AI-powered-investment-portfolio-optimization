@@ -1,0 +1,33 @@
+📦 optimal-portfolio-ai
+│
+├── config/
+│   ├── portfolio.json               # Initial investment config
+│   └── settings.yaml                # General params (rf, gamma, tickers)
+│
+├── data_stream/
+│   ├── producer.py                  # Fetch Yahoo data, publish to Kafka
+│   └── consumer_test.py             # Verify Kafka stream locally
+│
+├── analytics/
+│   ├── daily_aggregator.py          # Aggregate 1-min → daily close
+│   ├── metrics_engine.py            # Compute returns, Sharpe, CAPM
+│   └── portfolio_init.py            # Load and verify portfolio config
+│
+├── optimizer/
+│   └── optimizer.py                 # Mean-variance optimization
+│
+├── bot/
+│   └── sharpebot.py                 # Handles user Q&A (mock → AI later)
+│
+├── frontend/
+│   ├── app.py                       # Streamlit dashboard
+│   ├── components/                  # Reusable charts / UI pieces
+│   └── assets/                      # CSS / images
+│
+├── utils/
+│   ├── kafka_utils.py               # Producer/consumer wrappers
+│   ├── finance_utils.py             # Sharpe, CAPM, returns
+│   └── optimizer_utils.py           # Risk-return math helpers
+│
+├── requirements.txt
+└── README.md

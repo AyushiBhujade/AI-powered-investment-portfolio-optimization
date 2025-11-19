@@ -1,0 +1,24 @@
+# General parameters for portfolio optimization
+risk_free_rate: 0.04  # 4% annual risk-free rate
+market_index: "^GSPC" # S&P 500 index as market benchmark
+gamma: 1.0            # Risk aversion parameter
+tickers:
+  - AAPL
+  - MSFT
+  - NVDA
+  - AMZN
+  - GOOGL
+  - JPM
+
+# Data streaming settings
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topics:
+    market_prices: "market_prices"
+    daily_prices: "daily_prices"
+    portfolio_metrics: "portfolio_metrics"
+    rebalance_suggestions: "rebalance_suggestions"
+
+# Yahoo Finance settings
+data_interval: "1m"  # 1-minute intervals
+lookback_days: 30    # Historical data lookback
